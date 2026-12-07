@@ -1,0 +1,42 @@
+{
+  "temporada": "2026/27",
+  "actualizado_utc": "2026-12-07T06:33:17.262849+00:00",
+  "fecha_ultimo_partido_finalizado": "2026-11-25",
+  "fuente_datos": "Feed y tabla local UEFA; refresco de red opcional con --refresh.",
+  "modo_datos": "cache_local",
+  "resultados": {
+    "partidos_fase_liga": 144,
+    "partidos_finalizados": 90,
+    "partidos_pendientes": 54,
+    "equipos": 36,
+    "orden_actual_coincide_con_uefa": true
+  },
+  "modelo": {
+    "archivo": "models\\ucl_poisson_modelo_2024_2026.joblib",
+    "temporadas_entrenamiento": [
+      "2024/25",
+      "2025/26"
+    ],
+    "partidos_entrenamiento_final": 288
+  },
+  "simulacion": {
+    "iteraciones": 10000,
+    "semilla": 20261207,
+    "suma_probabilidad_top8": 8.0
+  },
+  "fuentes_locales": {
+    "fixtures_descargados_utc": "2026-12-07T02:20:57.532409+00:00",
+    "tabla_descargada_utc": "2026-12-07T02:22:43.490713+00:00",
+    "features_futuras": "data\\processed\\ucl_features_prepartido_2026_2027_pendientes.csv"
+  },
+  "refresco": null,
+  "salidas": {
+    "predicciones_partidos": "outputs\\predicciones_partidos.csv",
+    "probabilidad_top8": "outputs\\probabilidad_top8.csv"
+  },
+  "limitaciones": [
+    "La simulación mantiene fijas las medias de goles de cada fixture durante la corrida; no actualiza Elo ni forma según marcadores simulados.",
+    "Los goles local y visitante siguen distribuciones Poisson independientes.",
+    "La fecha de corte y las temporadas de entrenamiento se incluyen para poder interpretar cada exportación."
+  ]
+}

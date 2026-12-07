@@ -1,0 +1,8 @@
+# Claves y configuración local
+.env
+
+# Entorno y archivos temporales de Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]

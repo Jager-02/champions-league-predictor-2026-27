@@ -1,0 +1,10 @@
+{
+  "descargado_utc": "2026-12-07T02:16:32.621284+00:00",
+  "endpoint": "standings",
+  "parametros": {
+    "league": 2,
+    "season": 2026
+  },
+  "estado_http": 200,
+  "encabezados_cuota": {}
+}

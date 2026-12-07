@@ -1,0 +1,11 @@
+{
+  "descargado_utc": "2026-12-07T02:20:57.532409+00:00",
+  "url": "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&phase=TOURNAMENT&order=ASC&limit=200&offset=0",
+  "estado_http": 200,
+  "encabezados_cache": {
+    "ETag": "\"0b1daa3214a9ee1568cbd7a33c055c35f\"",
+    "Cache-Control": "public, max-age=190, s-maxage=137",
+    "Date": "Mon, 07 Dec 2026 02:20:55 GMT"
+  },
+  "fuente": "Servicio de datos de UEFA usado por UEFA.com; endpoint no documentado como API pública."
+}

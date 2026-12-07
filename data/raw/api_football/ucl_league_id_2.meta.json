@@ -1,0 +1,14 @@
+{
+  "descargado_utc": "2026-12-07T02:16:31.243477+00:00",
+  "endpoint": "leagues",
+  "parametros": {
+    "id": 2
+  },
+  "estado_http": 200,
+  "encabezados_cuota": {
+    "x-ratelimit-limit": "10",
+    "x-ratelimit-remaining": "9",
+    "x-ratelimit-requests-limit": "100",
+    "x-ratelimit-requests-remaining": "98"
+  }
+}

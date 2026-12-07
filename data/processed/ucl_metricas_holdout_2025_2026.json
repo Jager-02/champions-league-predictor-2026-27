@@ -1,0 +1,154 @@
+{
+  "evaluation_design": {
+    "train_season": "2024/25",
+    "test_season": "2025/26",
+    "train_matches": 144,
+    "test_matches": 144,
+    "test_mode": "Walk-forward por fecha: se actualizan forma y Elo con resultados previos de test; el modelo no se reentrena."
+  },
+  "features": [
+    "home_gf_avg_l5",
+    "home_ga_avg_l5",
+    "away_gf_avg_l5",
+    "away_ga_avg_l5",
+    "home_history_count",
+    "away_history_count",
+    "elo_diff_home_adv",
+    "elo_mean_pre"
+  ],
+  "elo": {
+    "initial_rating": 1500.0,
+    "k_factor": 20.0,
+    "home_advantage_points": 60.0,
+    "season_transition": "Ratings e historiales de 24/25 se conservan al comenzar 25/26; equipos nuevos inician en 1500 y sin forma previa."
+  },
+  "model": {
+    "type": "Two regularized Poisson regressions for home and away goals",
+    "alpha": 1.0,
+    "metrics": {
+      "n_matches": 144,
+      "goals": {
+        "home_mae": 1.1272502359426206,
+        "away_mae": 1.0614621396336008,
+        "home_rmse": 1.4241652675549834,
+        "away_rmse": 1.3447555223079808,
+        "home_poisson_deviance": 1.2636658947625365,
+        "away_poisson_deviance": 1.413222156110785
+      },
+      "result_1x2": {
+        "accuracy": 0.5347222222222222,
+        "precision_macro": 0.34770114942528735,
+        "recall_macro": 0.39299687010954615,
+        "f1_macro": 0.3474059480251431,
+        "log_loss": 0.9695516127136615,
+        "brier_score": 0.5736654529802696,
+        "most_likely_exact_score_accuracy": 0.06944444444444445,
+        "observed_class_counts": {
+          "H": 71,
+          "D": 25,
+          "A": 48
+        },
+        "confusion_matrix_H_D_A": [
+          [
+            63,
+            0,
+            8
+          ],
+          [
+            19,
+            0,
+            6
+          ],
+          [
+            34,
+            0,
+            14
+          ]
+        ],
+        "chi_square_aggregate": {
+          "statistic": 1.6805924625056208,
+          "degrees_of_freedom": 2,
+          "p_value_approx": 0.43158265621993974,
+          "observed_counts": {
+            "H": 71.0,
+            "D": 25.0,
+            "A": 48.0
+          },
+          "expected_counts": {
+            "H": 70.91724408776479,
+            "D": 30.453659428681235,
+            "A": 42.62909648355395
+          },
+          "interpretation": "Prueba agregada de calibración de frecuencias. No es la probabilidad de que el modelo sea correcto ni una métrica de precisión por partido."
+        }
+      }
+    }
+  },
+  "baseline": {
+    "type": "Constant home/away mean goals from 24/25",
+    "metrics": {
+      "n_matches": 144,
+      "goals": {
+        "home_mae": 1.1631944444444444,
+        "away_mae": 1.1273148148148149,
+        "home_rmse": 1.4947825928876748,
+        "away_rmse": 1.3899995559107559,
+        "home_poisson_deviance": 1.373520751773547,
+        "away_poisson_deviance": 1.4948645040101323
+      },
+      "result_1x2": {
+        "accuracy": 0.4930555555555556,
+        "precision_macro": 0.16435185185185186,
+        "recall_macro": 0.3333333333333333,
+        "f1_macro": 0.22015503875968992,
+        "log_loss": 1.0289740973521269,
+        "brier_score": 0.6205587411648327,
+        "most_likely_exact_score_accuracy": 0.041666666666666664,
+        "observed_class_counts": {
+          "H": 71,
+          "D": 25,
+          "A": 48
+        },
+        "confusion_matrix_H_D_A": [
+          [
+            71,
+            0,
+            0
+          ],
+          [
+            25,
+            0,
+            0
+          ],
+          [
+            48,
+            0,
+            0
+          ]
+        ],
+        "chi_square_aggregate": {
+          "statistic": 2.8329078306966813,
+          "degrees_of_freedom": 2,
+          "p_value_approx": 0.24257267680301922,
+          "observed_counts": {
+            "H": 71.0,
+            "D": 25.0,
+            "A": 48.0
+          },
+          "expected_counts": {
+            "H": 70.50594334572047,
+            "D": 32.3723324900338,
+            "A": 41.12172416424547
+          },
+          "interpretation": "Prueba agregada de calibración de frecuencias. No es la probabilidad de que el modelo sea correcto ni una métrica de precisión por partido."
+        }
+      }
+    }
+  },
+  "notes": [
+    "Only 144 matches are used to fit the holdout model; results are preliminary.",
+    "1X2 probabilities are derived by summing independent-Poisson score probabilities.",
+    "The aggregate chi-square is not per-match accuracy or probability that the model is correct.",
+    "Domestic-league rest and fatigue are not included."
+  ]
+}
