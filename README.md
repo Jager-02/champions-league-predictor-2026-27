@@ -41,6 +41,27 @@ Se pueden cambiar el tamaño de la simulación y su semilla:
 
 El valor predeterminado es 10,000 simulaciones con semilla `20261207`. Mantener la misma semilla y los mismos datos produce la misma corrida.
 
+## Dashboard web con Streamlit
+
+El dashboard `app.py` presenta las salidas guardadas en `outputs/` y las métricas históricas de `data/processed/`. No vuelve a entrenar el modelo, no ejecuta la simulación en cada visita y no necesita la clave de API-Football.
+
+Para correrlo localmente desde PowerShell:
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\streamlit.exe run app.py
+```
+
+La página indica hasta qué fecha hay resultados y avisa si todavía aparecen partidos de hoy o de días anteriores como pendientes. Para actualizarla, ejecuta `update_ucl_predictions.py`, revisa los archivos que genera y súbelos al repositorio.
+
+### Publicar en Streamlit Community Cloud
+
+1. Inicia sesión en Streamlit Community Cloud con la cuenta que tiene acceso administrativo al repositorio de GitHub.
+2. Elige **Create app** y selecciona `Jager-02/champions-league-predictor-2026-27`, la rama principal y `app.py` como archivo de entrada.
+3. Despliega la aplicación. Streamlit instala las dependencias declaradas en `requirements.txt`.
+
+El dashboard lee los archivos del repositorio. Si se publica en una aplicación pública, sus probabilidades y resultados también serán públicos. No agregues `.env`, claves de API ni otros secretos al repositorio o a los archivos de salida.
+
 ## Archivos principales
 
 - `data/raw/uefa/`: respuestas originales de fixtures y tabla de UEFA, junto con metadatos de descarga.
@@ -67,7 +88,7 @@ El actualizador normal no necesita una clave. El script legado `download_api_dat
 API_FOOTBALL_KEY=TU_CLAVE
 ```
 
-No copies la clave al README, a logs ni a archivos compartidos. `.gitignore` contiene una regla para excluir `.env`. Esta carpeta todavía no está inicializada como repositorio Git, así que la regla quedará activa cuando se inicialice.
+No copies la clave al README, a logs ni a archivos compartidos. `.gitignore` contiene una regla para excluir `.env`; revisa el estado de Git antes de publicar cambios para confirmar que la clave permanezca fuera del historial.
 
 ## Evaluación y limitaciones
 
