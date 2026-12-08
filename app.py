@@ -46,23 +46,25 @@ st.markdown(
       :root {color-scheme: dark;}
       [data-testid="stAppViewContainer"] {
         background:
-          radial-gradient(ellipse at 10% 0%, rgba(45, 127, 152, .18), transparent 34%),
-          radial-gradient(ellipse at 95% 18%, rgba(75, 160, 140, .13), transparent 30%),
-          linear-gradient(145deg, #07121d 0%, #0a1724 52%, #09131f 100%);
+          radial-gradient(ellipse at 10% 18%, rgba(221, 177, 145, .22), transparent 32%),
+          radial-gradient(ellipse at 91% 13%, rgba(116, 193, 179, .2), transparent 34%),
+          radial-gradient(ellipse at 52% 88%, rgba(170, 151, 132, .09), transparent 42%),
+          linear-gradient(145deg, #090f15 0%, #10181e 49%, #0b141a 100%);
+        background-attachment: fixed;
       }
       .block-container {max-width: 1440px; padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem;}
       [data-testid="stHeader"] {background: rgba(5, 13, 22, .25); backdrop-filter: blur(18px);}
       [data-testid="stSidebar"] {
-        background: linear-gradient(155deg, rgba(21, 43, 59, .84), rgba(9, 22, 34, .9));
-        border-right: 1px solid rgba(190, 224, 234, .12);
-        backdrop-filter: blur(26px);
+        background: linear-gradient(155deg, rgba(232, 241, 239, .09), rgba(18, 28, 34, .5));
+        border-right: 1px solid rgba(235, 243, 239, .18);
+        backdrop-filter: blur(34px) saturate(155%);
       }
       [data-testid="stMetric"] {
         min-height: 108px;
-        background: linear-gradient(145deg, rgba(226, 245, 250, .09), rgba(182, 223, 235, .035));
-        border: 1px solid rgba(207, 235, 242, .14);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .07);
-        backdrop-filter: blur(22px);
+        background: linear-gradient(145deg, rgba(239, 246, 243, .12), rgba(193, 214, 209, .045) 46%, rgba(228, 191, 158, .055));
+        border: 1px solid rgba(239, 246, 243, .24);
+        box-shadow: 0 20px 42px rgba(0, 0, 0, .19), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(255, 255, 255, .055);
+        backdrop-filter: blur(32px) saturate(165%);
         padding: .95rem 1.05rem;
         border-radius: 20px;
       }
@@ -76,26 +78,31 @@ st.markdown(
       .ucl-hero {
         position: relative;
         overflow: hidden;
-        background: radial-gradient(circle at 88% 12%, rgba(93,224,192,.2), transparent 30%),
-                    linear-gradient(120deg, rgba(22, 47, 65, .88), rgba(17, 53, 64, .75) 58%, rgba(20, 67, 59, .7));
-        border: 1px solid rgba(196, 235, 230, .2);
+        isolation: isolate;
+        background: radial-gradient(circle at 12% 5%, rgba(255, 240, 223, .17), transparent 34%),
+                    radial-gradient(circle at 90% 4%, rgba(121, 212, 193, .12), transparent 31%),
+                    linear-gradient(120deg, rgba(232, 240, 236, .13), rgba(94, 131, 136, .11) 54%, rgba(211, 171, 136, .13));
+        border: 1px solid rgba(242, 248, 242, .3);
         border-radius: 28px;
         padding: clamp(1.35rem, 3vw, 2.3rem);
         margin: .4rem 0 1.25rem 0;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .11);
-        backdrop-filter: blur(28px);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 0 rgba(255, 255, 255, .06);
+        backdrop-filter: blur(36px) saturate(170%);
       }
-      .ucl-pill {display:inline-block; color:#e2fff7; background:rgba(93,224,192,.11); border:1px solid rgba(142,238,212,.25); border-radius:999px; padding:.42rem .8rem; font-size:.78rem; margin-top:1rem;}
+      .ucl-hero::before {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(112deg, rgba(255,255,255,.13), transparent 27%, transparent 68%, rgba(255,224,192,.09)); pointer-events:none;}
+      .ucl-pill {display:inline-block; color:#effff9; background:linear-gradient(125deg, rgba(237,248,246,.13), rgba(93,224,192,.075)); border:1px solid rgba(234,248,244,.24); border-radius:999px; padding:.42rem .8rem; font-size:.78rem; margin-top:1rem; box-shadow:inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter:blur(18px) saturate(150%);}
       .ucl-note {color:#b4c7d3; font-size:.88rem; line-height:1.6;}
       .ucl-section-kicker {color:#78ecd1; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; margin-bottom:.35rem;}
-      div[data-testid="stTabs"] [data-baseweb="tab-list"] {gap:.45rem; border-bottom:1px solid rgba(196, 220, 231, .13);}
-      div[data-testid="stTabs"] button {font-weight:650; border-radius:999px 999px 0 0; padding:.72rem .9rem;}
+      div[data-testid="stTabs"] [data-baseweb="tab-list"] {gap:.35rem; border:1px solid rgba(235, 243, 239, .15); padding:.34rem; border-radius:999px; background:linear-gradient(120deg, rgba(235, 243, 239, .08), rgba(203, 221, 215, .035)); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.12); backdrop-filter:blur(28px) saturate(150%);}
+      div[data-testid="stTabs"] button {font-weight:650; border:1px solid transparent; border-radius:999px; padding:.68rem .95rem; transition:background .2s ease, box-shadow .2s ease;}
+      div[data-testid="stTabs"] button[aria-selected="true"] {background:linear-gradient(135deg, rgba(243,248,244,.19), rgba(121,212,193,.11) 58%, rgba(236,198,165,.09)); border-color:rgba(240,247,242,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 6px 18px rgba(0,0,0,.16); backdrop-filter:blur(24px) saturate(160%);}
       div[data-testid="stAlert"] {border-radius:16px; border:1px solid rgba(230, 240, 247, .13); backdrop-filter:blur(16px);}
-      [data-testid="stSelectbox"] [data-baseweb="select"] > div {background:rgba(201, 225, 235, .055); border-color:rgba(201, 225, 235, .16); border-radius:14px;}
-      [data-testid="stDataFrame"] {border:1px solid rgba(201, 225, 235, .13); border-radius:16px; overflow:hidden;}
-      [data-testid="stPlotlyChart"] {border:1px solid rgba(201, 225, 235, .1); border-radius:18px; background:rgba(210, 236, 242, .025);}
+      [data-testid="stSelectbox"] [data-baseweb="select"] > div {background:linear-gradient(130deg, rgba(238,245,240,.1), rgba(196,220,213,.035)); border-color:rgba(235, 243, 239, .2); border-radius:14px; box-shadow:inset 0 1px 0 rgba(255,255,255,.15); backdrop-filter:blur(26px) saturate(150%);}
+      [data-testid="stDataFrame"] {border:1px solid rgba(225, 240, 239, .14); border-radius:16px; overflow:hidden; background:rgba(207,229,230,.025); backdrop-filter:blur(20px);}
+      [data-testid="stPlotlyChart"] {border:1px solid rgba(232, 241, 236, .16); border-radius:20px; background:linear-gradient(140deg, rgba(232,241,236,.065), rgba(194,213,207,.02) 55%, rgba(214,178,146,.035)); box-shadow:inset 0 1px 0 rgba(255,255,255,.11), 0 14px 34px rgba(0,0,0,.1); backdrop-filter:blur(24px);}
       .ucl-leaders {display:grid; gap:.48rem; margin:.75rem 0 1rem;}
-      .ucl-leader {display:grid; grid-template-columns:2rem minmax(0, 1fr) auto; align-items:center; gap:.55rem; padding:.63rem .72rem; border:1px solid rgba(203, 231, 239, .11); border-radius:14px; background:linear-gradient(120deg, rgba(216, 240, 245, .075), rgba(216, 240, 245, .025));}
+      .ucl-leader {display:grid; grid-template-columns:2rem minmax(0, 1fr) auto; align-items:center; gap:.55rem; padding:.63rem .72rem; border:1px solid rgba(235, 243, 239, .18); border-radius:15px; background:linear-gradient(120deg, rgba(238, 245, 240, .12), rgba(207, 225, 218, .04) 58%, rgba(228, 188, 154, .055)); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 8px 20px rgba(0,0,0,.12); backdrop-filter:blur(28px) saturate(160%); transition:transform .18s ease, border-color .18s ease;}
+      .ucl-leader:hover {transform:translateY(-1px); border-color:rgba(242,248,244,.31);}
       .ucl-leader-rank {color:#8fa9b8; font-size:.78rem; font-variant-numeric:tabular-nums;}
       .ucl-leader-team {color:#eff7fa; font-weight:600; font-size:.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       .ucl-leader-prob {color:#83efd5; font-weight:700; font-size:.86rem; font-variant-numeric:tabular-nums;}
