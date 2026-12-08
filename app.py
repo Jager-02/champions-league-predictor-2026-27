@@ -94,7 +94,6 @@ st.markdown(
       div[data-testid="stTabs"] button {font-weight:650; color:#59665c; border:1px solid transparent; border-radius:999px; padding:.68rem .95rem; transition:background .2s ease, box-shadow .2s ease;}
       div[data-testid="stTabs"] button[aria-selected="true"] {background:linear-gradient(135deg, rgba(224,237,222,.78), rgba(247,246,238,.92)); color:#28593f; border-color:rgba(66,105,68,.16); box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 4px 12px rgba(47,66,43,.06);}
       div[data-testid="stAlert"] {border-radius:16px; border:1px solid rgba(57,91,60,.14); backdrop-filter:blur(14px);}
-      div[data-testid="stAlert"][kind="info"] {background:#F4F7F2; color:#354238;}
       [data-testid="stSelectbox"] [data-baseweb="select"] > div {background:rgba(255,255,255,.86); border-color:rgba(64,87,63,.18); border-radius:14px; box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 3px 10px rgba(44,62,42,.035); backdrop-filter:blur(20px);}
       [data-testid="stDataFrame"] {border:1px solid rgba(64,87,63,.14); border-radius:16px; overflow:hidden; background:rgba(255,255,255,.78); backdrop-filter:blur(16px);}
       [data-testid="stPlotlyChart"] {border:1px solid rgba(64,87,63,.12); border-radius:20px; background:rgba(255,255,255,.66); box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 10px 26px rgba(43,60,39,.045); backdrop-filter:blur(18px);}
@@ -104,7 +103,9 @@ st.markdown(
       .ucl-leader-rank {color:#7a857a; font-size:.78rem; font-variant-numeric:tabular-nums;}
       .ucl-leader-team {color:#26332a; font-weight:600; font-size:.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
       .ucl-leader-prob {color:#287953; font-weight:700; font-size:.86rem; font-variant-numeric:tabular-nums;}
-      .ucl-explain {padding:.95rem 1rem; border-radius:16px; border:1px solid rgba(65,93,62,.13); background:rgba(255,255,255,.76); color:#465349; line-height:1.6;}
+      .ucl-explain {padding:.95rem 1rem; border-radius:16px; border:1px solid rgba(65,93,62,.13); background:rgba(255,255,255,.76); color:#465349; line-height:1.6; box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 6px 18px rgba(43,60,39,.04); backdrop-filter:blur(16px);}
+      a {color:#39795c !important; text-decoration-color:rgba(57,121,92,.45);}
+      a:hover {color:#24593f !important; text-decoration-color:#24593f;}
       @media (max-width: 720px) {
         .block-container {padding-top:1rem;}
         .ucl-hero {border-radius:22px;}
@@ -230,9 +231,9 @@ def render_dashboard() -> None:
         ranking, matches, metadata, metrics = load_dashboard_data()
     except (FileNotFoundError, ValueError, json.JSONDecodeError, pd.errors.ParserError) as exc:
         st.error(f"No se pudo cargar el tablero: {exc}")
-        st.info(
-            "La página necesita los archivos generados por `update_ucl_predictions.py` "
-            "y el JSON de evaluación guardado en `data/processed/`."
+        st.markdown(
+            "<div class='ucl-explain'>La página necesita los archivos generados por <code>update_ucl_predictions.py</code> y el JSON de evaluación guardado en <code>data/processed/</code>.</div>",
+            unsafe_allow_html=True,
         )
         st.stop()
 
@@ -326,8 +327,9 @@ def render_dashboard() -> None:
             st.markdown(f"<div class='ucl-leaders'>{leader_rows}</div>", unsafe_allow_html=True)
             st.caption("Probabilidad estimada de acabar entre los ocho primeros.")
             st.markdown("#### Cómo leer la cifra")
-            st.info(
-                "Un 60% quiere decir que el club terminó entre los ocho primeros en unas 6 de cada 10 temporadas simuladas. No es una garantía."
+            st.markdown(
+                "<div class='ucl-explain'>Un 60% quiere decir que el club terminó entre los ocho primeros en unas 6 de cada 10 temporadas simuladas. No es una garantía.</div>",
+                unsafe_allow_html=True,
             )
             if "monte_carlo_95pct_margin_pp" in ranking.columns:
                 margin = ranking.iloc[0]["monte_carlo_95pct_margin_pp"]
@@ -413,7 +415,10 @@ def render_dashboard() -> None:
         filtered = filtered.reset_index(drop=True)
 
         if filtered.empty:
-            st.info("No hay partidos que coincidan con estos filtros.")
+            st.markdown(
+                "<div class='ucl-explain'>No hay partidos que coincidan con estos filtros.</div>",
+                unsafe_allow_html=True,
+            )
         else:
             st.caption(f"Hay {len(filtered)} partidos con estos filtros. Las probabilidades corresponden al corte de datos indicado arriba.")
             show_chart = filtered.copy()
@@ -563,9 +568,9 @@ def render_dashboard() -> None:
         chi_cols = st.columns([1, 2])
         chi_cols[0].metric("Chi-cuadrado (χ²)", f"{chi.get('statistic', float('nan')):.2f}")
         chi_cols[0].metric("p-valor aproximado", f"{chi.get('p_value_approx', float('nan')):.3f}")
-        chi_cols[1].info(
-            "Esta prueba compara cuántas veces se esperaba cada resultado (local, empate o visitante) con lo que ocurrió. "
-            "El p-valor no dice qué tan probable es que el modelo tenga razón ni cuántos partidos acierta."
+        chi_cols[1].markdown(
+            "<div class='ucl-explain'>Esta prueba compara cuántas veces se esperaba cada resultado (local, empate o visitante) con lo que ocurrió. El p-valor no dice qué tan probable es que el modelo tenga razón ni cuántos partidos acierta.</div>",
+            unsafe_allow_html=True,
         )
 
         st.markdown("#### De dónde salen las probabilidades")
