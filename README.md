@@ -45,6 +45,8 @@ El valor predeterminado es 10,000 simulaciones con semilla `20261207`. Mantener 
 
 El dashboard `app.py` presenta las salidas guardadas en `outputs/` y las métricas históricas de `data/processed/`. No vuelve a entrenar el modelo, no ejecuta la simulación en cada visita y no necesita la clave de API-Football.
 
+**Abrir la página:** [Predictor UCL 2026/27](https://ucl-predictor-2026-27.streamlit.app/).
+
 Para correrlo localmente desde PowerShell:
 
 ```powershell
