@@ -20,21 +20,20 @@ MATCHES_FILE = OUTPUTS / "predicciones_partidos.csv"
 METADATA_FILE = OUTPUTS / "actualizacion_ucl_metadata.json"
 
 COLORS = {
-    "mint": "#5DE0C0",
-    "mint_dark": "#1B9E85",
-    "blue": "#78A9FF",
-    "gold": "#F4C76B",
-    "rose": "#F18B8B",
-    "ink": "#EAF1F7",
-    "muted": "#9EB2C5",
-    "grid": "rgba(158, 178, 197, 0.16)",
-    "panel": "#10202F",
+    "mint": "#25835F",
+    "mint_dark": "#39795C",
+    "sage": "#91A68F",
+    "gold": "#B68A42",
+    "rose": "#B66B61",
+    "ink": "#26332A",
+    "muted": "#68746A",
+    "grid": "rgba(47, 66, 49, 0.12)",
+    "panel": "#FFFFFF",
 }
 
 
 st.set_page_config(
     page_title="Predictor Champions League 2026/27",
-    page_icon="⚽",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -43,70 +42,69 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-      :root {color-scheme: dark;}
+      :root {color-scheme: light;}
       [data-testid="stAppViewContainer"] {
         background:
-          radial-gradient(ellipse at 10% 18%, rgba(221, 177, 145, .22), transparent 32%),
-          radial-gradient(ellipse at 91% 13%, rgba(116, 193, 179, .2), transparent 34%),
-          radial-gradient(ellipse at 52% 88%, rgba(170, 151, 132, .09), transparent 42%),
-          linear-gradient(145deg, #090f15 0%, #10181e 49%, #0b141a 100%);
+          radial-gradient(ellipse at 8% 8%, rgba(203, 218, 198, .2), transparent 34%),
+          radial-gradient(ellipse at 94% 10%, rgba(230, 216, 190, .2), transparent 32%),
+          linear-gradient(145deg, #ffffff 0%, #fbfcf9 54%, #f8faf6 100%);
         background-attachment: fixed;
       }
       .block-container {max-width: 1440px; padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem;}
-      [data-testid="stHeader"] {background: rgba(5, 13, 22, .25); backdrop-filter: blur(18px);}
+      [data-testid="stHeader"] {background: rgba(255, 255, 255, .78); backdrop-filter: blur(18px);}
       [data-testid="stSidebar"] {
-        background: linear-gradient(155deg, rgba(232, 241, 239, .09), rgba(18, 28, 34, .5));
-        border-right: 1px solid rgba(235, 243, 239, .18);
-        backdrop-filter: blur(34px) saturate(155%);
+        background: linear-gradient(155deg, rgba(255, 255, 255, .94), rgba(248, 250, 246, .9));
+        border-right: 1px solid rgba(58, 79, 57, .12);
+        backdrop-filter: blur(28px) saturate(125%);
       }
       [data-testid="stMetric"] {
         min-height: 108px;
-        background: linear-gradient(145deg, rgba(239, 246, 243, .12), rgba(193, 214, 209, .045) 46%, rgba(228, 191, 158, .055));
-        border: 1px solid rgba(239, 246, 243, .24);
-        box-shadow: 0 20px 42px rgba(0, 0, 0, .19), inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(255, 255, 255, .055);
-        backdrop-filter: blur(32px) saturate(165%);
+        background: linear-gradient(145deg, rgba(255, 255, 255, .88), rgba(249, 251, 247, .76));
+        border: 1px solid rgba(72, 95, 69, .15);
+        box-shadow: 0 14px 32px rgba(44, 63, 43, .08), inset 0 1px 0 rgba(255, 255, 255, .95);
+        backdrop-filter: blur(24px) saturate(125%);
         padding: .95rem 1.05rem;
         border-radius: 20px;
       }
-      [data-testid="stMetricLabel"] p {color: #b3c7d2; font-size: .8rem; line-height: 1.25; white-space: normal;}
-      [data-testid="stMetricValue"] {color: #f3f8fb;}
+      [data-testid="stMetricLabel"] p {color: #68746a; font-size: .8rem; line-height: 1.25; white-space: normal;}
+      [data-testid="stMetricValue"] {color: #26332a;}
       [data-testid="stMetricValue"] div {font-size: clamp(1.25rem, 2vw, 1.9rem); white-space: normal; overflow-wrap: anywhere;}
       [data-testid="stMetricDelta"] {font-size: .76rem;}
-      .ucl-eyebrow {color:#78ecd1; font-size:.73rem; letter-spacing:.15em; font-weight:700; text-transform:uppercase;}
-      .ucl-title {color:#f3f8fb; font-size:clamp(2rem, 4vw, 3.15rem); line-height:1.06; font-weight:760; letter-spacing:-.035em; margin:.35rem 0 .7rem 0;}
-      .ucl-subtitle {color:#c2d2dc; font-size:1.02rem; line-height:1.65; max-width:760px;}
+      .ucl-eyebrow {color:#39795c; font-size:.73rem; letter-spacing:.15em; font-weight:700; text-transform:uppercase;}
+      .ucl-title {color:#26332a; font-size:clamp(2rem, 4vw, 3.15rem); line-height:1.06; font-weight:760; letter-spacing:-.035em; margin:.35rem 0 .7rem 0;}
+      .ucl-subtitle {color:#566258; font-size:1.02rem; line-height:1.65; max-width:760px;}
       .ucl-hero {
         position: relative;
         overflow: hidden;
         isolation: isolate;
-        background: radial-gradient(circle at 12% 5%, rgba(255, 240, 223, .17), transparent 34%),
-                    radial-gradient(circle at 90% 4%, rgba(121, 212, 193, .12), transparent 31%),
-                    linear-gradient(120deg, rgba(232, 240, 236, .13), rgba(94, 131, 136, .11) 54%, rgba(211, 171, 136, .13));
-        border: 1px solid rgba(242, 248, 242, .3);
+        background: radial-gradient(circle at 12% 5%, rgba(255, 255, 255, .9), transparent 36%),
+                    linear-gradient(120deg, rgba(255, 255, 255, .78), rgba(250, 252, 248, .72) 54%, rgba(246, 249, 242, .84));
+        border: 1px solid rgba(73, 96, 67, .16);
         border-radius: 28px;
         padding: clamp(1.35rem, 3vw, 2.3rem);
         margin: .4rem 0 1.25rem 0;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 0 rgba(255, 255, 255, .06);
-        backdrop-filter: blur(36px) saturate(170%);
+        box-shadow: 0 22px 54px rgba(47, 64, 43, .09), inset 0 1px 0 rgba(255, 255, 255, .98), inset 0 -1px 0 rgba(68, 91, 62, .04);
+        backdrop-filter: blur(30px) saturate(125%);
       }
-      .ucl-hero::before {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(112deg, rgba(255,255,255,.13), transparent 27%, transparent 68%, rgba(255,224,192,.09)); pointer-events:none;}
-      .ucl-pill {display:inline-block; color:#effff9; background:linear-gradient(125deg, rgba(237,248,246,.13), rgba(93,224,192,.075)); border:1px solid rgba(234,248,244,.24); border-radius:999px; padding:.42rem .8rem; font-size:.78rem; margin-top:1rem; box-shadow:inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter:blur(18px) saturate(150%);}
-      .ucl-note {color:#b4c7d3; font-size:.88rem; line-height:1.6;}
-      .ucl-section-kicker {color:#78ecd1; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; margin-bottom:.35rem;}
-      div[data-testid="stTabs"] [data-baseweb="tab-list"] {gap:.35rem; border:1px solid rgba(235, 243, 239, .15); padding:.34rem; border-radius:999px; background:linear-gradient(120deg, rgba(235, 243, 239, .08), rgba(203, 221, 215, .035)); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.12); backdrop-filter:blur(28px) saturate(150%);}
-      div[data-testid="stTabs"] button {font-weight:650; border:1px solid transparent; border-radius:999px; padding:.68rem .95rem; transition:background .2s ease, box-shadow .2s ease;}
-      div[data-testid="stTabs"] button[aria-selected="true"] {background:linear-gradient(135deg, rgba(243,248,244,.19), rgba(121,212,193,.11) 58%, rgba(236,198,165,.09)); border-color:rgba(240,247,242,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 6px 18px rgba(0,0,0,.16); backdrop-filter:blur(24px) saturate(160%);}
-      div[data-testid="stAlert"] {border-radius:16px; border:1px solid rgba(230, 240, 247, .13); backdrop-filter:blur(16px);}
-      [data-testid="stSelectbox"] [data-baseweb="select"] > div {background:linear-gradient(130deg, rgba(238,245,240,.1), rgba(196,220,213,.035)); border-color:rgba(235, 243, 239, .2); border-radius:14px; box-shadow:inset 0 1px 0 rgba(255,255,255,.15); backdrop-filter:blur(26px) saturate(150%);}
-      [data-testid="stDataFrame"] {border:1px solid rgba(225, 240, 239, .14); border-radius:16px; overflow:hidden; background:rgba(207,229,230,.025); backdrop-filter:blur(20px);}
-      [data-testid="stPlotlyChart"] {border:1px solid rgba(232, 241, 236, .16); border-radius:20px; background:linear-gradient(140deg, rgba(232,241,236,.065), rgba(194,213,207,.02) 55%, rgba(214,178,146,.035)); box-shadow:inset 0 1px 0 rgba(255,255,255,.11), 0 14px 34px rgba(0,0,0,.1); backdrop-filter:blur(24px);}
+      .ucl-hero::before {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(112deg, rgba(255,255,255,.72), transparent 30%, transparent 70%, rgba(231,221,194,.12)); pointer-events:none;}
+      .ucl-pill {display:inline-block; color:#35634a; background:rgba(255,255,255,.72); border:1px solid rgba(70,103,74,.16); border-radius:999px; padding:.42rem .8rem; font-size:.78rem; margin-top:1rem; box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 5px 16px rgba(45,65,42,.045); backdrop-filter:blur(18px);}
+      .ucl-note {color:#68746a; font-size:.88rem; line-height:1.6;}
+      .ucl-section-kicker {color:#39795c; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; margin-bottom:.35rem;}
+      div[data-testid="stTabs"] [data-baseweb="tab-list"] {gap:.35rem; border:1px solid rgba(57,91,60,.13); padding:.34rem; border-radius:999px; background:rgba(255,255,255,.78); box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 8px 20px rgba(40,58,38,.055); backdrop-filter:blur(22px);}
+      div[data-testid="stTabs"] button {font-weight:650; color:#59665c; border:1px solid transparent; border-radius:999px; padding:.68rem .95rem; transition:background .2s ease, box-shadow .2s ease;}
+      div[data-testid="stTabs"] button[aria-selected="true"] {background:linear-gradient(135deg, rgba(224,237,222,.78), rgba(247,246,238,.92)); color:#28593f; border-color:rgba(66,105,68,.16); box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 4px 12px rgba(47,66,43,.06);}
+      div[data-testid="stAlert"] {border-radius:16px; border:1px solid rgba(57,91,60,.14); backdrop-filter:blur(14px);}
+      div[data-testid="stAlert"][kind="info"] {background:#F4F7F2; color:#354238;}
+      [data-testid="stSelectbox"] [data-baseweb="select"] > div {background:rgba(255,255,255,.86); border-color:rgba(64,87,63,.18); border-radius:14px; box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 3px 10px rgba(44,62,42,.035); backdrop-filter:blur(20px);}
+      [data-testid="stDataFrame"] {border:1px solid rgba(64,87,63,.14); border-radius:16px; overflow:hidden; background:rgba(255,255,255,.78); backdrop-filter:blur(16px);}
+      [data-testid="stPlotlyChart"] {border:1px solid rgba(64,87,63,.12); border-radius:20px; background:rgba(255,255,255,.66); box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 10px 26px rgba(43,60,39,.045); backdrop-filter:blur(18px);}
       .ucl-leaders {display:grid; gap:.48rem; margin:.75rem 0 1rem;}
-      .ucl-leader {display:grid; grid-template-columns:2rem minmax(0, 1fr) auto; align-items:center; gap:.55rem; padding:.63rem .72rem; border:1px solid rgba(235, 243, 239, .18); border-radius:15px; background:linear-gradient(120deg, rgba(238, 245, 240, .12), rgba(207, 225, 218, .04) 58%, rgba(228, 188, 154, .055)); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 8px 20px rgba(0,0,0,.12); backdrop-filter:blur(28px) saturate(160%); transition:transform .18s ease, border-color .18s ease;}
-      .ucl-leader:hover {transform:translateY(-1px); border-color:rgba(242,248,244,.31);}
-      .ucl-leader-rank {color:#8fa9b8; font-size:.78rem; font-variant-numeric:tabular-nums;}
-      .ucl-leader-team {color:#eff7fa; font-weight:600; font-size:.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-      .ucl-leader-prob {color:#83efd5; font-weight:700; font-size:.86rem; font-variant-numeric:tabular-nums;}
-      .ucl-explain {padding:.95rem 1rem; border-radius:16px; border:1px solid rgba(203, 231, 239, .11); background:rgba(211, 235, 242, .045); color:#c2d2dc; line-height:1.6;}
+      .ucl-leader {display:grid; grid-template-columns:2rem minmax(0, 1fr) auto; align-items:center; gap:.55rem; padding:.63rem .72rem; border:1px solid rgba(65,93,62,.14); border-radius:15px; background:linear-gradient(120deg, rgba(255,255,255,.9), rgba(248,250,246,.75) 58%, rgba(245,242,231,.62)); box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 6px 16px rgba(43,60,39,.045); backdrop-filter:blur(22px); transition:transform .18s ease, border-color .18s ease;}
+      .ucl-leader:hover {transform:translateY(-1px); border-color:rgba(65,103,67,.28);}
+      .ucl-leader-rank {color:#7a857a; font-size:.78rem; font-variant-numeric:tabular-nums;}
+      .ucl-leader-team {color:#26332a; font-weight:600; font-size:.88rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+      .ucl-leader-prob {color:#287953; font-weight:700; font-size:.86rem; font-variant-numeric:tabular-nums;}
+      .ucl-explain {padding:.95rem 1rem; border-radius:16px; border:1px solid rgba(65,93,62,.13); background:rgba(255,255,255,.76); color:#465349; line-height:1.6;}
       @media (max-width: 720px) {
         .block-container {padding-top:1rem;}
         .ucl-hero {border-radius:22px;}
@@ -213,14 +211,14 @@ def percent(value: object, decimals: int = 1) -> str:
 
 def make_plot_layout(fig: go.Figure, height: int = 460) -> go.Figure:
     fig.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        template="plotly_white",
+        paper_bgcolor="rgba(255,255,255,0)",
+        plot_bgcolor="rgba(255,255,255,0)",
         font={"family": "Inter, Segoe UI, sans-serif", "color": COLORS["ink"], "size": 12},
         margin={"l": 8, "r": 12, "t": 18, "b": 8},
         height=height,
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0},
-        hoverlabel={"bgcolor": "#0D1A26", "font_color": "#F3F7FB"},
+        hoverlabel={"bgcolor": "#FFFFFF", "bordercolor": "#DDE4DA", "font_color": COLORS["ink"]},
     )
     fig.update_xaxes(gridcolor=COLORS["grid"], zerolinecolor=COLORS["grid"], linecolor=COLORS["grid"])
     fig.update_yaxes(gridcolor=COLORS["grid"], zerolinecolor=COLORS["grid"], linecolor=COLORS["grid"])
@@ -252,7 +250,7 @@ def render_dashboard() -> None:
     data_cut = format_date(last_finished)
 
     with st.sidebar:
-        st.markdown("### ⚽ UCL · Centro de resultados")
+        st.markdown("### Predictor UCL")
         st.caption("Temporada " + str(season))
         st.markdown("---")
         st.markdown("**Corte de resultados**")
@@ -288,7 +286,7 @@ def render_dashboard() -> None:
     kpi3.metric("Por jugar", f"{pending}", help="Partidos que el archivo de predicciones marca como pendientes.")
     kpi4.metric("Simulaciones", f"{int(simulations):,}", help="Temporadas posibles sorteadas para estimar la clasificación final.")
 
-    tab_rank, tab_matches, tab_model = st.tabs(["🏆  Clasificación", "⚽  Partidos", "📖  Cómo funciona"])
+    tab_rank, tab_matches, tab_model = st.tabs(["Clasificación", "Partidos", "Cómo funciona"])
 
     with tab_rank:
         st.markdown('<div class="ucl-section-kicker">Pronóstico de posiciones</div>', unsafe_allow_html=True)
@@ -298,7 +296,7 @@ def render_dashboard() -> None:
             view_options = {"Top 12": 12, "Top 24": 24, "Todos los clubes": len(ranking)}
             view_label = st.selectbox("Equipos en el gráfico", list(view_options), index=0)
             chart_data = ranking.head(view_options[view_label]).copy()
-            colors = [COLORS["mint"] if value >= 40 else COLORS["blue"] if value >= 20 else "#5E7183"
+            colors = [COLORS["mint"] if value >= 40 else COLORS["sage"] if value >= 20 else "#C4CBC2"
                       for value in chart_data["probabilidad_top8_pct"]]
             fig = go.Figure(go.Bar(
                 x=chart_data["probabilidad_top8_pct"],
