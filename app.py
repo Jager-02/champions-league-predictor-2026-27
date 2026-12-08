@@ -1,5 +1,3 @@
-"""Dashboard público de resultados para el predictor de Champions League."""
-
 from __future__ import annotations
 
 import json
@@ -250,22 +248,11 @@ def render_dashboard() -> None:
     simulations = simulation_info.get("iteraciones", 10_000)
     data_cut = format_date(last_finished)
 
-    with st.sidebar:
-        st.markdown("### Predictor UCL")
-        st.caption("Temporada " + str(season))
-        st.markdown("---")
-        st.markdown("**Corte de resultados**")
-        st.write(data_cut)
-        st.markdown("**Actualización del archivo**")
-        st.write(last_update)
-        st.markdown("---")
-        st.caption("Esta página muestra archivos ya guardados. No consulta datos en vivo ni necesita la clave de API.")
-
     st.markdown(
         f"""
         <section class="ucl-hero">
           <div class="ucl-eyebrow">Champions League · Fase de liga · {escape(str(season))}</div>
-          <div class="ucl-title">¿Quién llegará entre los ocho primeros?</div>
+          <div class="ucl-title">Pronóstico para la Fase de liga</div>
           <div class="ucl-subtitle">Explora cómo va la tabla y qué puede pasar en los próximos partidos. Las cifras se basan en el historial de la competición y en los resultados guardados hasta la fecha indicada.</div>
           <div class="ucl-pill">Corte de resultados: {escape(data_cut)} &nbsp;·&nbsp; Actualizado: {escape(last_update)}</div>
         </section>
@@ -276,8 +263,8 @@ def render_dashboard() -> None:
     today_guatemala = pd.Timestamp.now(tz=ZoneInfo("America/Guatemala")).date()
     matches_still_pending = matches[matches["fecha"].dt.date <= today_guatemala]
     if not matches_still_pending.empty:
-        st.warning(
-            f"Los archivos todavía muestran {len(matches_still_pending)} partidos con fecha de hoy o anterior como pendientes. "
+        st.info(
+            f"Partidos pendientes: {len(matches_still_pending)}. "
             "Revisa los resultados y actualiza el tablero antes de tomar estas cifras como actuales."
         )
 
